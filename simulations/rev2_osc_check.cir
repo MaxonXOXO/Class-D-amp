@@ -1,0 +1,50 @@
+﻿* Stage 1 Diagnostic: Check Original LTspice Oscillator & Gain vs Fixed Stage 1
+.include "..\ltspice_corrected_models\NE5532.lib"
+.include "..\ltspice_corrected_models\tlv3501.lib"
+
+* Supplies
+V12P +12V 0 12
+V12N -12V 0 -12
+V5 VLOGIC5 0 5
+
+* --- TEST A: Original LTspice Oscillator (R17=12.5k SQ->SCH_P, R18=15k TRI->SCH_P, C8=278pF) ---
+R15a VREF_A VLOGIC5 10k
+R16a VREF_A 0 10k
+C7a  VREF_A 0 100n
+X_SCH_A SCH_PA VREF_A 0 VLOGIC5 0 SQ_A TLV3501
+R17a SQ_A SCH_PA 12.5k
+R18a TRI_A SCH_PA 15k
+X_INT_A VREF_A INT_NA +12V -12V TRI_A NE5532
+R19a INT_NA SQ_A 10k
+C8a  INT_NA TRI_A 278p
+R31a INT_NA TRI_A 10Meg
+
+* --- TEST B: Fixed Oscillator (R17=15k SQ->SCH_P, R18=12k TRI->SCH_P, R19=10k, C8=470pF -> ~66kHz, 0.5-4.5V) ---
+* Formula: f = R17 / (4 * R18 * R19 * C8) = 15k / (4 * 12k * 10k * C8)
+* For f = 68 kHz: C8 = 15k / (4 * 12k * 10k * 68e3) = 459.6 pF -> standard 470pF gives ~66.5 kHz!
+* Wait: let's check both 470pF and 390pF!
+R15b VREF_RAW VLOGIC5 10k
+R16b VREF_RAW 0 10k
+C7b  VREF_RAW 0 10u
+X_VREF VREF_RAW VREF_B +12V -12V VREF_B NE5532
+X_SCH_B SCH_PB VREF_B 0 VLOGIC5 0 SQ_B TLV3501
+R17b SQ_B SCH_PB 15k
+R18b TRI_B SCH_PB 12k
+X_INT_B VREF_B INT_NB +12V -12V TRI_B NE5532
+R19b INT_NB SQ_B 10k
+C8b  INT_NB TRI_B 470p
+R31b INT_NB TRI_B 10Meg
+
+.ic V(TRI_A)=2.5 V(TRI_B)=2.5 V(VREF_A)=2.5 V(VREF_RAW)=2.5
+.tran 0 300u 0 50n
+.meas TRAN triA_min MIN V(TRI_A) FROM 100u TO 300u
+.meas TRAN triA_max MAX V(TRI_A) FROM 100u TO 300u
+.meas TRAN triB_min MIN V(TRI_B) FROM 100u TO 300u
+.meas TRAN triB_max MAX V(TRI_B) FROM 100u TO 300u
+.meas TRAN tA1 WHEN V(TRI_A)=2.5 RISE=3 TD=100u
+.meas TRAN tA2 WHEN V(TRI_A)=2.5 RISE=8 TD=100u
+.meas TRAN fA PARAM 5/(tA2-tA1)
+.meas TRAN tB1 WHEN V(TRI_B)=2.5 RISE=3 TD=100u
+.meas TRAN tB2 WHEN V(TRI_B)=2.5 RISE=8 TD=100u
+.meas TRAN fB PARAM 5/(tB2-tB1)
+.end

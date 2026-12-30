@@ -1,0 +1,48 @@
+Designator,Value,Footprint,MPN / Suggested Part,Description
+H1,M3,MountingHole:MountingHole_3.2mm_M3,M3_NPTH,Mounting Hole M3
+H2,M3,MountingHole:MountingHole_3.2mm_M3,M3_NPTH,Mounting Hole M3
+H3,M3,MountingHole:MountingHole_3.2mm_M3,M3_NPTH,Mounting Hole M3
+H4,M3,MountingHole:MountingHole_3.2mm_M3,M3_NPTH,Mounting Hole M3
+J4,PWM_IN_6P,Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,B6B-XH-A,6-Pin JST-XH Input from Stage 1 (1:1 Straight Cable)
+J5,MUTE_JMP,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,B2B-XH-A,"Amp Mute/Enable Header (Open=Run, Short=Mute)"
+J1,+24V_MAIN,TerminalBlock:TerminalBlock_bornier-2_P5.08mm,TB-5.0-2P,Main +24V DC Bus Input Screw Terminal (5.0mm)
+J3,+24V_AUX,TerminalBlock:TerminalBlock_bornier-2_P5.08mm,TB-5.0-2P,Auxiliary +24V DC Link Screw Terminal to Stage 3 PSU
+D3,24V_LED,LED_THT:LED_D5.0mm,LED-5MM-GRN,+24V Bus Power Indicator LED (5mm)
+R10,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-50FBF52-2K2,+24V LED Current Limit Resistor (1/2W)
+J2,SPEAKER_4R,TerminalBlock:TerminalBlock_bornier-2_P5.08mm,TB-5.0-2P,Differential BTL Speaker Output Screw Terminal (4 Ohm / 10W)
+C1,470uF_35V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,UFM1V471MPD,Main +24V Low-ESR Bulk Electrolytic Cap 1 (470uF/35V D10mm)
+C2,470uF_35V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,UFM1V471MPD,Main +24V Low-ESR Bulk Electrolytic Cap 2 (470uF/35V D10mm)
+C3,47uF_25V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,UVR1E470MDD,+12V Gate-Driver Bulk Reservoir Cap (47uF/25V)
+R9,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-10K,IR2104 SD# Enable Pull-Up Resistor to +12V
+U1,IR2104PBF,Package_DIP:DIP-8_W7.62mm,IR2104PBF,Half-Bridge A Gate Driver (520ns Internal Dead-Time)
+C4,1uF_25V,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,MKS2-1uF,U1 VCC Local Bypass Cap (1uF X7R/Film)
+D1,UF4004_1N5819,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1N5819,"Leg A Fast/Schottky Bootstrap Diode (K=VB_A, A=+12V)"
+C5,1uF_50V,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,MKS2-1uF-63V,Leg A High-Side Bootstrap Cap (1uF/50V Low-ESR)
+R1,10R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-10R,Q1 High-Side Gate Damping Resistor (10 Ohm)
+R3,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-10K,Q1 High-Side Gate-Source Bleeder Resistor (10k)
+R2,10R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-10R,Q2 Low-Side Gate Damping Resistor (10 Ohm)
+R4,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-10K,Q2 Low-Side Gate-Source Bleeder Resistor (10k)
+Q1,IRFB7545PbF,Package_TO_SOT_THT:TO-220-3_Vertical,IRFB7545PBF,Half-Bridge A High-Side N-MOSFET (60V 5.9mOhm TO-220)
+Q2,IRFB7545PbF,Package_TO_SOT_THT:TO-220-3_Vertical,IRFB7545PBF,Half-Bridge A Low-Side N-MOSFET (60V 5.9mOhm TO-220)
+C6,100nF_63V,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,MKS2-100nF-63V,Half-Bridge A Local HF Decoupling Cap (100nF/63V)
+C7,100uF_35V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,UFM1V101MPD,Half-Bridge A Local Electrolytic Cap (100uF/35V D8mm)
+C8,100nF_63V,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,MKS2-100nF-63V,Half-Bridge B Local HF Decoupling Cap (100nF/63V)
+C9,100uF_35V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,UFM1V101MPD,Half-Bridge B Local Electrolytic Cap (100uF/35V D8mm)
+Q3,IRFB7545PbF,Package_TO_SOT_THT:TO-220-3_Vertical,IRFB7545PBF,Half-Bridge B High-Side N-MOSFET (60V 5.9mOhm TO-220)
+Q4,IRFB7545PbF,Package_TO_SOT_THT:TO-220-3_Vertical,IRFB7545PBF,Half-Bridge B Low-Side N-MOSFET (60V 5.9mOhm TO-220)
+R5,10R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-10R,Q3 High-Side Gate Damping Resistor (10 Ohm)
+R7,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-10K,Q3 High-Side Gate-Source Bleeder Resistor (10k)
+R6,10R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-10R,Q4 Low-Side Gate Damping Resistor (10 Ohm)
+R8,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-10K,Q4 Low-Side Gate-Source Bleeder Resistor (10k)
+C10,1uF_50V,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,MKS2-1uF-63V,Leg B High-Side Bootstrap Cap (1uF/50V Low-ESR)
+D2,UF4004_1N5819,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1N5819,"Leg B Fast/Schottky Bootstrap Diode (K=VB_B, A=+12V)"
+U2,IR2104PBF,Package_DIP:DIP-8_W7.62mm,IR2104PBF,Half-Bridge B Gate Driver (520ns Internal Dead-Time)
+C15,1uF_25V,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,MKS2-1uF,U2 VCC Local Bypass Cap (1uF X7R/Film)
+R11,10R_0.5W,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-50FBF52-10R,SW_A RC Snubber Resistor (10 Ohm 1/2W)
+C13,1nF_100V,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,FKP2-1nF-100V,SW_A RC Snubber Film Cap (1nF/100V)
+C14,1nF_100V,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,FKP2-1nF-100V,SW_B RC Snubber Film Cap (1nF/100V)
+R12,10R_0.5W,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-50FBF52-10R,SW_B RC Snubber Resistor (10 Ohm 1/2W)
+L1,18uH_10A,Inductor_THT:L_Toroid_Vertical_D25.0mm_P20.20mm,TOROID-18UH-10A,"Leg A Output Filter Inductor (18uH >=6A Isat, P=20.2mm)"
+C11,2.2uF_63V,Capacitor_THT:C_Rect_L10.5mm_W5.0mm_P7.50mm_MKT,MKS4-2.2uF-63V,"Leg A Output Filter Metallized Film Cap (2.2uF/63V, P=7.62mm)"
+C12,2.2uF_63V,Capacitor_THT:C_Rect_L10.5mm_W5.0mm_P7.50mm_MKT,MKS4-2.2uF-63V,"Leg B Output Filter Metallized Film Cap (2.2uF/63V, P=7.62mm)"
+L2,18uH_10A,Inductor_THT:L_Toroid_Vertical_D25.0mm_P20.20mm,TOROID-18UH-10A,"Leg B Output Filter Inductor (18uH >=6A Isat, P=20.2mm)"

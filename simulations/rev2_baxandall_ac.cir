@@ -1,0 +1,36 @@
+﻿* AC Verification of Fixed Baxandall Tone Stage (Flat, Bass Max/Min, Treble Max/Min)
+.include "..\ltspice_corrected_models\NE5532.lib"
+
+V12P +12V 0 12
+V12N -12V 0 -12
+VIN AUDIO_PRE 0 AC 1
+
+* Stepped test cases: 1=Flat, 2=Bass+Max, 3=Bass-Min, 4=Treble+Max, 5=Treble-Min
+.step param case list 1 2 3 4 5
+.param pb = table(case, 1, 0.5, 2, 0.99, 3, 0.01, 4, 0.5, 5, 0.5)
+.param pt = table(case, 1, 0.5, 2, 0.5,  3, 0.5,  4, 0.99, 5, 0.01)
+
+* Fixed Baxandall Tone Stage
+R3 AUDIO_PRE BASS_A 33k
+R4 AUDIO_TONE BASS_B 33k
+* 100k Bass Pot (Pin1=BASS_A, Pin2=TONE_SUM, Pin3=BASS_B)
+RB_A BASS_A TONE_SUM {100k*(1-pb)}
+RB_B TONE_SUM BASS_B {100k*pb}
+CB1 BASS_A TONE_SUM 47n
+CB2 BASS_B TONE_SUM 47n
+
+* Treble network
+C2 AUDIO_PRE TREBLE_A 3.3n
+C3 AUDIO_TONE TREBLE_B 3.3n
+* 100k Treble Pot (Pin1=TREBLE_A, Pin2=TREBLE_WIPER, Pin3=TREBLE_B)
+RT_A TREBLE_A TREBLE_WIPER {100k*(1-pt)}
+RT_B TREBLE_WIPER TREBLE_B {100k*pt}
+R5 TREBLE_WIPER TONE_SUM 8.2k
+
+X_TONE 0 TONE_SUM +12V -12V AUDIO_TONE NE5532
+
+.ac dec 40 20 20k
+.meas AC g_100Hz FIND mag(V(AUDIO_TONE)) AT 100
+.meas AC g_1kHz  FIND mag(V(AUDIO_TONE)) AT 1000
+.meas AC g_10kHz FIND mag(V(AUDIO_TONE)) AT 10000
+.end

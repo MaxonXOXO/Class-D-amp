@@ -1,0 +1,78 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.15,
+        "silk_line_width": 0.15
+      },
+      "rules": {
+        "min_clearance": 0.3,
+        "min_copper_edge_clearance": 0.5,
+        "min_track_width": 0.3,
+        "min_via_diameter": 0.7
+      }
+    }
+  },
+  "meta": {
+    "filename": "Stage2_Power_Amp.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.3,
+        "track_width": 0.4,
+        "via_diameter": 0.9,
+        "via_drill": 0.45
+      },
+      {
+        "name": "GateDrive",
+        "clearance": 0.3,
+        "track_width": 0.75,
+        "via_diameter": 0.9,
+        "via_drill": 0.45
+      },
+      {
+        "name": "GateSupply_12V",
+        "clearance": 0.3,
+        "track_width": 1.0,
+        "via_diameter": 0.9,
+        "via_drill": 0.45
+      },
+      {
+        "name": "HighCurrent_24V",
+        "clearance": 0.35,
+        "track_width": 2.0,
+        "via_diameter": 0.9,
+        "via_drill": 0.45
+      }
+    ],
+    "netclass_assignments": {
+      "+12V": "GateSupply_12V",
+      "+24V": "HighCurrent_24V",
+      "G_H1": "GateDrive",
+      "G_H2": "GateDrive",
+      "G_L1": "GateDrive",
+      "G_L2": "GateDrive",
+      "HO1": "GateDrive",
+      "HO2": "GateDrive",
+      "LO1": "GateDrive",
+      "LO2": "GateDrive",
+      "OUT_A": "HighCurrent_24V",
+      "OUT_B": "HighCurrent_24V",
+      "SNUB_A": "GateDrive",
+      "SNUB_B": "GateDrive",
+      "SW_A": "HighCurrent_24V",
+      "SW_B": "HighCurrent_24V",
+      "VB_A": "GateDrive",
+      "VB_B": "GateDrive"
+    }
+  },
+  "sheets": [
+    [
+      "1c0aaf12-1d47-44f1-96ad-ca506eeef6d8",
+      "Root"
+    ]
+  ]
+}

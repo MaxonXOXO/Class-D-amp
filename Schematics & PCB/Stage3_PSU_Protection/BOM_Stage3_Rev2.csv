@@ -1,0 +1,47 @@
+Designator,Value,Footprint,MPN / Suggested Part,Description
+H1,M3,MountingHole:MountingHole_3.2mm_M3,M3_NPTH,Mounting Hole M3
+H2,M3,MountingHole:MountingHole_3.2mm_M3,M3_NPTH,Mounting Hole M3
+H3,M3,MountingHole:MountingHole_3.2mm_M3,M3_NPTH,Mounting Hole M3
+H4,M3,MountingHole:MountingHole_3.2mm_M3,M3_NPTH,Mounting Hole M3
+J1,AC_12-0-12V,TerminalBlock:TerminalBlock_bornier-3_P5.08mm,TB-5.0-3P,12-0-12V AC Center-Tapped Secondary Input Terminal (5.0mm)
+F1,FUSE_2A,Fuse:Fuseholder_Cylinder-5x20mm_Stelvio-Kontek_PTF78_Horizontal_Open,FUSE-5X20-2A,5x20mm PCB Fuse Holder (1A-2A Slow-Blow AC Secondary)
+TH1,NTC_5D9,Resistor_THT:R_Varistor_Disc_D10mm_W4.0mm_P7.5mm,NTC-5D-9,"Inrush Current Limiting NTC Thermistor (5-10 Ohm, 5D-9)"
+BR1,W10M_BRIDGE,Diode_THT:Diode_Bridge_Round_D9.0mm,W10M,"Round 4-Leg Bridge Rectifier (W04/W10, 5.08x5.08mm: 1=+, 2=~, 3=-, 4=~)"
+C1,2200uF_25V,Capacitor_THT:CP_Radial_D13.0mm_P5.00mm,UVR1E222MHD,+15.5V Main Rectifier Bulk Cap (2200uF/25V D13mm)
+C2,2200uF_25V,Capacitor_THT:CP_Radial_D13.0mm_P5.00mm,UVR1E222MHD,-15.5V Main Rectifier Bulk Cap (2200uF/25V D13mm; + to GND!)
+C3,100nF,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,K104K15X7RF53L2,+15.5V Unregulated HF Bypass Cap
+C4,100nF,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,K104K15X7RF53L2,-15.5V Unregulated HF Bypass Cap
+U1,L7812CV,Package_TO_SOT_THT:TO-220-3_Vertical,L7812CV,"+12V Positive Linear Regulator (TO-220: 1=IN, 2=GND, 3=OUT)"
+D5,1N4007,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1N4007,U1 Reverse-Current Protection Diode
+C5,100nF,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,K104K15X7RF53L2,U1 Input Decoupling Cap
+C6,47uF_25V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,UVR1E470MDD,+12V Regulated Output Cap (47uF/25V)
+U2,L7912CV,Package_TO_SOT_THT:TO-220-3_Vertical,L7912CV,"-12V Negative Linear Regulator (TO-220: 1=GND, 2=IN, 3=OUT!)"
+D6,1N4007,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1N4007,U2 Reverse-Current Protection Diode
+C7,100nF,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,K104K15X7RF53L2,U2 Input Decoupling Cap
+C8,47uF_25V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,UVR1E470MDD,-12V Regulated Output Cap (47uF/25V; + to GND!)
+U3,L7805CV,Package_TO_SOT_THT:TO-220-3_Vertical,L7805CV,"+5V Logic Regulator fed from +12V (TO-220: 1=IN, 2=GND, 3=OUT)"
+D7,1N4007,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1N4007,U3 Reverse-Current Protection Diode
+C9,100nF,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,K104K15X7RF53L2,U3 Input Decoupling Cap
+C10,47uF_16V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,UVR1C470MDD,+5V Regulated Output Cap (47uF/16V)
+J4,TO_STAGE1_5P,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical,B5B-XH-A,5-Pin JST-XH Power Output to Stage 1 J5 (1:1 Straight Cable)
+R4,1.5k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-1K5,+12V LED Current Limit R
+D9,LED_+12V,LED_THT:LED_D5.0mm,LED-5MM-GRN,+12V Rail OK Indicator LED
+R5,1.5k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-1K5,-12V LED Current Limit R
+D10,LED_-12V,LED_THT:LED_D5.0mm,LED-5MM-YEL,-12V Rail OK Indicator LED (K to -12V!)
+J2,24V_SMPS_IN,TerminalBlock:TerminalBlock_bornier-2_P5.08mm,TB-5.0-2P,Isolated 24V/3-5A SMPS Brick Input Screw Terminal (5.0mm)
+J3,24V_TO_STG2,TerminalBlock:TerminalBlock_bornier-2_P5.08mm,TB-5.0-2P,Fused +24V DC Bus Output Screw Terminal to Stage 2 J1
+F2,FUSE_5A,Fuse:Fuseholder_Cylinder-5x20mm_Stelvio-Kontek_PTF78_Horizontal_Open,FUSE-5X20-5A,5x20mm PCB Fuse Holder (5A +24V Fuse; Optional if JP1 shorted)
+JP1,F2_BYPASS,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,HDR-1X2-2.54MM,2-Pin Bypass Jumper across F2 (Short if F2 not installed; Open if F2 fitted)
+R1,22k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-22K,Anti-Thump Delay Charging Resistor (22k -> ~3.4s)
+D12,1N4148,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1N4148,Fast Power-Off Discharge Diode (<90ms Release)
+C11,220uF_16V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,UVR1C221MED,Anti-Thump Timing Capacitor (220uF/16V)
+DZ1,5.1V_ZEN,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1N4733A,5.1V Zener Crisp Relay Snap-On Threshold (K=VCAP)
+R2,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-2K2,Relay Driver Transistor Base Resistor (2.2k)
+R3,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-47K,Relay Driver Base Pull-Down Resistor (47k)
+Q1,2N2222A,Package_TO_SOT_THT:TO-92_Inline_Wide,PN2222A,"Relay Coil Driver NPN Transistor (TO-92: 1=E, 2=B, 3=C)"
+D8,1N4007,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1N4007,Relay Coil Flyback Diode (K=+12V)
+R6,1.5k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MFR-25FBF52-1K5,Speaker Relay Active LED Resistor
+D11,LED_SPK,LED_THT:LED_D5.0mm,LED-5MM-BLU,Speaker Connected Indicator LED (Lights after 3.4s)
+K1,DPDT_12V,Relay_THT:Relay_DPDT_Omron_G5V-2,HK19F-DC12V-SHG,12V DPDT Speaker Protection Relay (HK19F / G5V-2 / RY12W-K)
+J5,FROM_STG2,TerminalBlock:TerminalBlock_bornier-2_P5.08mm,TB-5.0-2P,Amplified BTL Audio Input from Stage 2 J2 (5.0mm)
+J6,SPEAKER_4R,TerminalBlock:TerminalBlock_bornier-2_P5.08mm,TB-5.0-2P,Relay-Protected BTL Output to 4 Ohm Speaker (5.0mm)
